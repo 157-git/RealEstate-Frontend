@@ -1,0 +1,189 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  transition: background var(--duration-normal) var(--ease-inout),
+              box-shadow var(--duration-normal) var(--ease-inout);
+}
+
+.transparent {
+  background: transparent;
+}
+
+.solid {
+  background: rgba(250, 247, 243, 0.97);
+  border-bottom: 1px solid var(--border);
+}
+
+.scrolled {
+  background: rgba(250, 247, 243, 0.97);
+  box-shadow: var(--shadow-soft);
+  border-bottom: 1px solid var(--border);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+  gap: var(--space-6);
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.logoIcon {
+  width: 34px;
+  height: 34px;
+  background: var(--saffron);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.logoText {
+  font-family: var(--font-display);
+  font-size: 1.3125rem;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+}
+
+.logoAccent { color: var(--saffron); }
+
+.logoPune {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 2px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-left: 2px;
+}
+
+/* Desktop Nav */
+.desktopNav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex: 1;
+  justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .desktopNav { display: none; }
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px var(--space-4);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  transition: color var(--duration-fast), background var(--duration-fast);
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+.navLink:hover { color: var(--saffron); background: var(--saffron-pale); }
+
+/* Dropdown */
+.navDrop {
+  position: relative;
+}
+.navDrop:hover .dropMenu { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+.dropMenu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-2) 0;
+  min-width: 200px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-normal), transform var(--duration-normal) var(--ease-out);
+}
+.dropMenu a {
+  display: block;
+  padding: 10px var(--space-5);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  transition: all var(--duration-fast);
+}
+.dropMenu a:hover { background: var(--saffron-pale); color: var(--saffron); }
+
+/* Actions */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+.agentLink {
+  font-size: 0.9rem;
+}
+@media (max-width: 640px) { .agentLink { display: none; } }
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  padding: var(--space-2);
+  color: var(--text-primary);
+  border-radius: var(--radius-sm);
+  transition: background var(--duration-fast);
+}
+.hamburger:hover { background: var(--saffron-pale); color: var(--saffron); }
+
+@media (max-width: 900px) { .hamburger { display: flex; } }
+
+/* Mobile Menu */
+.mobileMenu {
+  background: #fff;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height var(--duration-slow) var(--ease-out);
+}
+.mobileOpen { max-height: 520px; }
+
+.mobileLink {
+  display: block;
+  padding: 14px var(--space-6);
+  font-size: 1rem;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
+  transition: color var(--duration-fast), background var(--duration-fast);
+}
+.mobileLink:hover { background: var(--saffron-pale); color: var(--saffron); }
+
+.mobileCta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-6);
+}

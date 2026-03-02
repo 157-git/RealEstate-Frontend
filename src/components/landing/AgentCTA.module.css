@@ -1,0 +1,148 @@
+.section { background: var(--navy); }
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-16);
+  align-items: center;
+}
+@media (max-width: 900px) { .inner { grid-template-columns: 1fr; } }
+
+.left { display: flex; flex-direction: column; gap: var(--space-5); }
+
+.heading {
+  color: #fff;
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  margin-top: var(--space-2);
+}
+
+.sub {
+  color: rgba(255,255,255,0.65) !important;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.perks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.perks li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 0.9375rem;
+  color: rgba(255,255,255,0.8);
+}
+
+.perkIcon {
+  width: 28px;
+  height: 28px;
+  background: rgba(232, 113, 42, 0.2);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--saffron-light);
+  flex-shrink: 0;
+}
+
+.ctas {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-top: var(--space-2);
+}
+
+.ctas .btn-outline {
+  border-color: rgba(255,255,255,0.25);
+  color: rgba(255,255,255,0.8);
+}
+.ctas .btn-outline:hover {
+  border-color: var(--saffron);
+  color: #fff;
+  background: rgba(232,113,42,0.15);
+}
+
+/* Dashboard preview card */
+.right {
+  display: flex;
+  justify-content: center;
+}
+@media (max-width: 900px) { .right { display: none; } }
+
+.agentCard {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  width: 100%;
+  max-width: 360px;
+  backdrop-filter: blur(12px);
+}
+
+.agentCardHeader {
+  font-size: 0.8125rem;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-5);
+  font-weight: 500;
+}
+
+.agentStats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.agentStat {
+  background: rgba(255,255,255,0.08);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-3);
+  text-align: center;
+}
+.agentStat span {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: #fff;
+}
+.agentStat small {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.45);
+}
+
+.agentPipeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.pipelineLabel {
+  font-size: 0.8125rem;
+  color: rgba(255,255,255,0.4);
+  font-weight: 500;
+  margin-bottom: var(--space-1);
+}
+
+.pipelineRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255,255,255,0.05);
+  border-radius: var(--radius-sm);
+  padding: 10px var(--space-4);
+  font-size: 0.875rem;
+  color: rgba(255,255,255,0.7);
+}
+
+.pipelineCount {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+}
